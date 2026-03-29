@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trinity Light Setup</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;600;700;800&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #111111;
+    --surface: #1e1e1e;
+    --surface2: #2a2a2a;
+    --surface3: #3a3a3a;
+    --border: #3a3a3a;
+    --border2: #4a4a4a;
+    --accent: #A0D585;
+    --accent3: #f0f0f0;
+    --green: #A0D585;
+    --red: #A0D585;
+    --orange: #FFA95A;
+    --text: #f0f0f0;
+    --muted: #888888;
+    --lm-receiver: #f0f0f0;
+    --lm-shadow: #A0D585;
+    --lm-track: #3a3a3a;
+    --bl-bg: #111111;
+    --bl-panel: #1e1e1e;
+    --bl-header: #3a3a3a;
+    --bl-active: #3a3a3a;
+    --bl-check: #A0D585;
+    --bl-text: #ecdbba;
+    --bl-muted: #888888;
+    --bl-border: #0d0d0d;
+    --bl-highlight: #2F6B3F;
+  }
+  body.light-mode {
+    --bg: #f0f0f0;
+    --surface: #e0e0e0;
+    --surface2: #d0d0d0;
+    --surface3: #c0c0c0;
+    --border: #c0c0c0;
+    --border2: #aaaaaa;
+    --accent: #2F6B3F;
+    --accent3: #111111;
+    --orange: #E8853A;
+    --text: #111111;
+    --muted: #555555;
+    --lm-receiver: #111111;
+    --lm-shadow: #A0D585;
+    --lm-track: #3a3a3a;
+    --bl-bg: #e0e0e0;
+    --bl-panel: #d0d0d0;
+    --bl-header: #c0c0c0;
+    --bl-active: #2F6B3F;
+    --bl-check: #2F6B3F;
+    --bl-text: #111111;
+    --bl-muted: #555555;
+    --bl-border: #c0c0c0;
+    --bl-highlight: #2F6B3F;
+  }
+  body.light-mode::before {
+    opacity:0.08;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:'Poppins',sans-serif; min-height:100vh; overflow-x:hidden; transition:background .3s, color .3s; }
+  body::before {
+    content:''; position:fixed; inset:0;
+    background-image: linear-gradient(var(--border) 1px,transparent 1px), linear-gradient(90deg,var(--border) 1px,transparent 1px);
+    background-size:48px 48px; opacity:0.25; pointer-events:none; z-index:0;
+  }
+  .wrap { position:relative; z-index:1; max-width:960px; margin:0 auto; padding:60px 24px 100px; }
+
+  header { margin-bottom:56px; }
+  .tag { font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.18em; color:var(--accent); text-transform:uppercase; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+  .tag::before { content:''; width:28px; height:1px; background:var(--accent); }
+  .header-row { display:flex; align-items:flex-start; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+  h1 { font-family:'Syne',sans-serif; font-size:clamp(2.2rem,5.5vw,3.6rem); font-weight:800; line-height:1.05; letter-spacing:-.03em; }
+  h1 span { color:var(--accent); }
+  .je-badge { font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.12em; background:rgba(255,169,90,.1); border:1px solid rgba(255,169,90,.5); color:var(--orange); padding:6px 14px; border-radius:3px; white-space:nowrap; align-self:center; margin-top:0; }
+  .subtitle { font-family:'Syne',sans-serif; margin-top:14px; color:var(--muted); font-size:.92rem; font-weight:400; max-width:520px; line-height:1.75; }
+
+  .nav { display:flex; gap:4px; border-bottom:1px solid var(--border); margin-bottom:48px; flex-wrap:wrap; }
+  .nav-btn { font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; padding:10px 16px; background:none; border:none; border-bottom:2px solid transparent; color:var(--muted); cursor:pointer; transition:color .2s,border-color .2s; margin-bottom:-1px; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+  .nav-btn:hover { color:var(--text); }
+  .nav-btn.active { color:var(--accent); border-bottom-color:var(--accent); }
+
+  .section { display:none; }
+  .section.active { display:block; animation:fadeUp .35s ease forwards; }
+
+  .section-label { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-bottom:20px; display:flex; align-items:center; gap:10px; }
+  .section-label::after { content:''; flex:1; height:1px; background:var(--border); }
+
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:24px 28px; margin-bottom:12px; transition:border-color .2s; }
+  .card:hover { border-color:var(--border2); }
+  .card-header { display:flex; align-items:flex-start; gap:16px; margin-bottom:10px; }
+  .step-num { font-family:'Space Mono',monospace; font-size:11px; color:var(--orange); background:rgba(255,169,90,.1); border:1px solid rgba(255,169,90,.3); padding:4px 10px; border-radius:2px; white-space:nowrap; margin-top:3px; }
+  .card h3 { font-size:1rem; font-weight:600; margin-bottom:6px; }
+  .card p { color:var(--muted); font-size:.88rem; line-height:1.75; font-weight:400; }
+
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px; }
+  @media(max-width:600px){ .grid2{ grid-template-columns:1fr; } }
+  .feat-card { background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:20px; transition:border-color .2s,background .2s; }
+  .feat-card:hover { border-color:var(--border2); background:var(--surface2); }
+  .feat-icon { font-size:22px; margin-bottom:10px; }
+  .feat-card h4 { font-size:.93rem; font-weight:600; margin-bottom:6px; }
+  .feat-card p { font-size:.82rem; color:var(--muted); line-height:1.65; font-weight:400; }
+
+  kbd { font-family:'Space Mono',monospace; font-size:12px; background:var(--surface2); border:1px solid var(--border); border-bottom:2px solid var(--border); padding:3px 9px; border-radius:3px; color:var(--accent3); }
+  code { font-family:'Space Mono',monospace; font-size:.82em; color:var(--accent3); background:rgba(92,156,245,.08); padding:1px 6px; border-radius:2px; }
+
+  .accordion { margin-bottom:8px; border:1px solid var(--border); border-radius:4px; overflow:hidden; }
+  .accordion-btn { width:100%; background:var(--surface); border:none; padding:17px 22px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-family:'Poppins',sans-serif; font-size:.92rem; font-weight:600; color:var(--text); text-align:left; transition:background .2s; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+  .accordion-btn:hover { background:var(--surface2); }
+  .accordion-chevron { font-size:11px; color:var(--muted); transition:transform .25s; flex-shrink:0; }
+  .accordion.open .accordion-chevron { transform:rotate(180deg); }
+  .accordion-body { max-height:0; overflow:hidden; transition:max-height .3s ease,padding .3s; background:var(--surface2); font-size:.87rem; color:var(--muted); line-height:1.75; font-weight:400; }
+  .accordion.open .accordion-body { max-height:500px; padding:16px 22px 20px; }
+
+  /* ── TREE ── */
+  .tree-wrap { background:var(--surface); border:1px solid var(--border); border-radius:4px; overflow:hidden; margin-bottom:14px; }
+  .tree-header { padding:14px 20px; background:var(--surface2); border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .tree-header span { color:var(--accent); }
+  .tree { padding:12px 16px; font-family:'Space Mono',monospace; font-size:12.5px; line-height:1; }
+  .tree-item { display:flex; align-items:center; padding:5px 6px; cursor:default; border-radius:3px; transition:background .15s; position:relative; }
+  .tree-item.clickable { cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+  .tree-item.clickable:hover { background:rgba(92,156,245,.07); }
+  .tree-item.selected { background:rgba(92,156,245,.1) !important; }
+  .tree-indent { display:inline-block; width:20px; flex-shrink:0; }
+  .tree-connector { display:inline-block; width:20px; flex-shrink:0; font-size:11px; color:#3a3a50; user-select:none; }
+  .tree-icon { flex-shrink:0; margin-right:7px; font-size:14px; }
+  .tree-name { color:var(--text); flex:1; }
+  .tree-name.folder { color:var(--accent); font-weight:700; }
+  .tree-name.zip { color:var(--accent3); }
+  .tree-name.blend { color:#ff9f6e; }
+  .tree-name.py { color:var(--orange); }
+  .tree-name.init { color:#a888f5; }
+  .tree-badge { font-size:10px; padding:2px 7px; border-radius:2px; margin-left:10px; letter-spacing:.05em; flex-shrink:0; }
+  .badge-main   { background:rgba(160,213,133,.12);  color:var(--accent);  border:1px solid rgba(160,213,133,.25); }
+  .badge-module { background:rgba(92,156,245,.1);  color:var(--accent3); border:1px solid rgba(92,156,245,.2); }
+  .badge-asset  { background:rgba(255,159,110,.1); color:#ff9f6e;        border:1px solid rgba(255,159,110,.2); }
+  .badge-focus  { background:rgba(160,213,133,.2);  color:var(--accent);  border:1px solid rgba(160,213,133,.5); }
+
+  .file-detail-card { background:var(--surface); border:1px solid var(--accent3); border-radius:4px; padding:20px 24px; margin-bottom:12px; display:none; }
+  .file-detail-label { font-family:'Space Mono',monospace; font-size:10px; color:var(--accent3); letter-spacing:.1em; text-transform:uppercase; margin-bottom:10px; }
+  .file-detail-card h3 { font-size:1rem; font-weight:600; margin-bottom:8px; }
+  .file-detail-card p { color:var(--muted); font-size:.87rem; line-height:1.75; font-weight:400; }
+
+  /* ── BLENDER SIMULATOR ── */
+  .sim-wrap { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:14px; }
+  @media(max-width:640px){ .sim-wrap{ grid-template-columns:1fr; } }
+  .sim-label { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+  .dot-live { width:6px; height:6px; border-radius:50%; background:var(--orange); animation:pulse 2s infinite; flex-shrink:0; }
+
+  .bl-sidebar { background:var(--bl-bg); border:1px solid #0a0a0c; border-radius:3px; overflow:hidden; font-family:'Space Mono',monospace; box-shadow:0 8px 32px rgba(0,0,0,.5); user-select:none; }
+  .bl-inner { display:flex; position:relative; min-height:420px; }
+  .bl-content { flex:1; padding:5px; overflow:hidden; }
+  .bl-tab-col { display:flex; flex-direction:column; background:var(--bl-panel); border-left:1px solid var(--bl-border); width:22px; }
+  .bl-tab-btn { writing-mode:vertical-rl; text-orientation:mixed; transform:rotate(180deg); font-size:9px; letter-spacing:.12em; text-transform:uppercase; padding:10px 4px; cursor:pointer; color:var(--bl-muted); background:none; border:none; transition:color .15s,background .15s; font-family:'Space Mono',monospace; border-bottom:1px solid var(--bl-border); white-space:nowrap; overflow:hidden; }
+  .bl-tab-btn:hover { color:var(--bl-text); background:rgba(255,255,255,.05); }
+  .bl-tab-btn.active { color:var(--bl-text); background:var(--bl-bg); }
+
+  .bl-sec { margin-bottom:2px; }
+  .bl-sec-head { display:flex; align-items:center; gap:6px; padding:5px 5px; cursor:pointer; border-radius:2px; transition:background .15s; font-size:11px; color:var(--bl-text); font-weight:700; letter-spacing:.03em; }
+  .bl-sec-head:hover { background:rgba(255,255,255,.06); }
+  .bl-sub-head { display:flex; align-items:center; gap:5px; padding:4px 4px 4px 14px; cursor:pointer; border-radius:2px; transition:background .15s; font-size:10px; color:var(--bl-muted); }
+  .bl-sub-head:hover { background:rgba(255,255,255,.04); }
+
+  .bl-row { display:flex; align-items:center; gap:7px; padding:4px 6px 4px 24px; border-radius:2px; cursor:pointer; transition:background .15s; font-size:11px; color:var(--bl-text); -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+  .bl-row:hover { background:rgba(255,255,255,.05); }
+  .bl-row.on { background:rgba(77,122,181,.15); }
+  .bl-cb { width:14px; height:14px; flex-shrink:0; background:var(--bl-panel); border:1px solid var(--bl-border); border-radius:2px; display:flex; align-items:center; justify-content:center; transition:background .15s,border-color .15s; }
+  .bl-row.on .bl-cb { background:var(--bl-check); border-color:var(--bl-check); }
+  .bl-cb-tick { color:var(--bl-bg); font-size:9px; line-height:1; opacity:0; transition:opacity .15s; }
+  .bl-row.on .bl-cb-tick { opacity:1; }
+  .bl-row-name { flex:1; }
+  .bl-row-name.hl { color:var(--bl-highlight); font-weight:700; }
+
+  .bl-panel-block { margin-top:3px; border-top:1px solid var(--bl-border); }
+  .bl-panel-head { display:flex; align-items:center; justify-content:space-between; padding:6px 8px; cursor:pointer; background:var(--bl-panel); font-size:11px; font-weight:700; color:var(--bl-text); letter-spacing:.04em; transition:background .15s; }
+  .bl-panel-head:hover { background:var(--bl-header); }
+  .bl-panel-body { padding:7px 8px; }
+  .bl-btn { display:flex; align-items:center; justify-content:center; gap:8px; background:var(--bl-panel); border:1px solid var(--bl-border); padding:7px 10px; border-radius:3px; font-size:11px; color:var(--bl-text); cursor:pointer; transition:background .15s; font-family:'Space Mono',monospace; width:100%; margin-bottom:4px; }
+  .bl-btn:hover { background:var(--bl-header); }
+  .bl-btn.primary { background:var(--bl-active); border-color:var(--bl-active); }
+  .bl-btn.primary:hover { background:#5888c4; }
+  .bl-btn.success { background:rgba(160,213,133,.15); border-color:var(--green); color:var(--green); pointer-events:none; }
+  .bl-btn.disabled { opacity:.45; cursor:not-allowed; pointer-events:none; }
+  .bl-select-msg { font-size:11px; color:var(--bl-muted); text-align:center; padding:8px 4px; font-style:italic; }
+
+  /* status panel right */
+  .status-panel { background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:18px; min-height:420px; }
+  .status-title { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:14px; }
+  .st-row { display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--border); transition:opacity .25s; }
+  .st-row:last-child { border-bottom:none; }
+  .st-row.off { opacity:.4; }
+  .st-emoji { font-size:18px; flex-shrink:0; }
+  .st-name { font-size:.85rem; font-weight:600; transition:color .25s; }
+  .st-sub  { font-size:.74rem; font-family:'Space Mono',monospace; transition:color .25s; color:var(--muted); }
+  .st-badge { font-family:'Space Mono',monospace; font-size:10px; flex-shrink:0; transition:color .25s; color:var(--muted); }
+  .st-row.on .st-name, .st-row.on .st-sub, .st-row.on .st-badge { color:var(--green); }
+
+  /* ── LIGHT LINKING DIAGRAM ── */
+  .ll-diagram-wrap { background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:32px; margin-bottom:14px; }
+  .ll-diagram-title { font-family:'Space Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin-bottom:28px; text-align:center; }
+  .ll-nodes { display:flex; align-items:center; justify-content:center; gap:0; margin-bottom:24px; flex-wrap:wrap; row-gap:16px; }
+  .ll-node { background:var(--surface2); border:2px solid var(--border2); border-radius:6px; padding:14px 18px; text-align:center; min-width:110px; cursor:pointer; transition:border-color .2s, background .2s, transform .15s; position:relative; }
+  .ll-node:hover { transform:translateY(-2px); }
+  .ll-node.active-receiver { border-color:var(--lm-receiver); background:rgba(128,196,255,.07); }
+  .ll-node.active-shadow { border-color:var(--lm-shadow); background:rgba(160,213,133,.07); }
+  .ll-node.active-track { border-color:var(--lm-track); background:rgba(192,132,252,.07); }
+  .ll-node-icon { font-size:24px; margin-bottom:6px; }
+  .ll-node-label { font-family:'Space Mono',monospace; font-size:10px; color:var(--muted); letter-spacing:.08em; }
+  .ll-arrow { display:flex; align-items:center; padding:0 8px; color:var(--border2); font-size:18px; flex-shrink:0; }
+  .ll-arrow.receiver { color:var(--lm-receiver); }
+  .ll-arrow.shadow { color:var(--lm-shadow); }
+  .ll-arrow.track { color:var(--lm-track); }
+
+  .ll-legend { display:flex; gap:20px; flex-wrap:wrap; justify-content:center; margin-bottom:20px; }
+  .ll-legend-item { display:flex; align-items:center; gap:8px; font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.08em; cursor:pointer; padding:6px 12px; border-radius:3px; border:1px solid var(--border); transition:background .15s; }
+  .ll-legend-item:hover { background:var(--surface2); }
+  .ll-legend-item.active { background:var(--surface2); }
+  .ll-dot { width:8px; height:8px; border-radius:50%; }
+  .ll-info { background:var(--surface2); border:1px solid var(--border); border-radius:4px; padding:14px 18px; font-size:.85rem; line-height:1.75; color:var(--muted); min-height:60px; text-align:center; }
+
+  .shortcut-table { width:100%; border-collapse:collapse; font-size:.87rem; }
+  .shortcut-table tr { border-bottom:1px solid var(--border); transition:background .15s; }
+  .shortcut-table tr:hover { background:var(--surface2); }
+  .shortcut-table tr:last-child { border-bottom:none; }
+  .shortcut-table td { padding:13px 20px; color:var(--muted); }
+  .shortcut-table td:first-child { width:160px; min-width:160px; white-space:nowrap; color:var(--text); }
+
+  .spawn-log { margin-top:14px; padding:11px 14px; background:rgba(160,213,133,.07); border:1px solid rgba(160,213,133,.25); border-radius:4px; font-family:'Space Mono',monospace; font-size:11px; color:var(--green); display:none; }
+
+  /* ── LIGHT LINKING DIAGRAM CARDS ── */
+  .ll-card-big { background:var(--surface); border:2px solid var(--border2); border-radius:6px; padding:16px 14px; transition:border-color .2s, background .2s, transform .15s; }
+  .ll-card-big:hover { transform:translateY(-2px); background:var(--surface2); }
+  .ll-card-big.active-receiver { border-color:var(--lm-receiver); background:rgba(128,196,255,.05); }
+  .ll-card-big.active-shadow   { border-color:var(--lm-shadow);   background:rgba(160,213,133,.05);  }
+  .ll-card-big.active-track    { border-color:var(--lm-track);    background:rgba(192,132,252,.05);}
+  .ll-mini-node { background:var(--surface2); border:1px solid var(--border2); border-radius:4px; padding:6px 10px; font-family:'Space Mono',monospace; font-size:11px; color:var(--text); text-align:center; width:100%; }
+
+  /* ── QUICK START STEPS ── */
+  .qs-step { background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:20px 24px; margin-bottom:10px; display:flex; gap:16px; align-items:flex-start; transition:border-color .2s; }
+  .qs-step:hover { border-color:var(--border2); }
+  .qs-num { font-family:'Space Mono',monospace; font-size:11px; color:var(--accent); background:rgba(160,213,133,.1); border:1px solid rgba(160,213,133,.3); padding:5px 10px; border-radius:2px; white-space:nowrap; flex-shrink:0; margin-top:2px; min-width:52px; text-align:center; }
+  .qs-body h3 { font-size:.95rem; font-weight:600; margin-bottom:5px; }
+  .qs-body p { color:var(--muted); font-size:.86rem; line-height:1.75; }
+  .qs-tip { margin-top:8px; padding:8px 12px; background:rgba(92,156,245,.07); border-left:2px solid var(--accent3); border-radius:2px; font-family:'Space Mono',monospace; font-size:.78rem; color:var(--accent3); }
+
+  /* mode selector in quick start sim */
+  .mode-tabs { display:flex; gap:6px; margin-bottom:12px; }
+  .mode-tab { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.08em; text-transform:uppercase; padding:6px 12px; border:1px solid var(--border); border-radius:3px; background:var(--surface); color:var(--muted); cursor:pointer; transition:all .15s; }
+  .mode-tab:hover { color:var(--text); }
+  .mode-tab.active { border-color:var(--accent); color:var(--accent); background:rgba(160,213,133,.07); }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes pulse  { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  /* ── LIGHT LINKING 4-BUTTON SYSTEM ── */
+  .ll4-btn { display:flex; flex-direction:column; align-items:center; gap:3px; padding:10px 16px; border-radius:4px; border:1px solid var(--border); background:var(--surface); color:var(--muted); cursor:pointer; font-family:'Poppins',sans-serif; transition:all .2s; -webkit-tap-highlight-color:transparent; }
+  .ll4-btn:hover { border-color:var(--border2); color:var(--text); background:var(--surface2); }
+  .ll4-btn.active-receiver { border-color:var(--lm-shadow); color:var(--lm-shadow); background:rgba(160,213,133,.09); }
+  .ll4-btn.active-normal { border-color:var(--lm-shadow); color:var(--lm-shadow); background:rgba(160,213,133,.09); box-shadow: 0 0 0 1px var(--lm-shadow); }
+  .ll4-icon { font-size:18px; line-height:1; }
+  .ll4-label { font-size:11px; font-weight:700; font-family:'Space Mono',monospace; letter-spacing:.06em; line-height:1.2; }
+  .ll4-sub { font-size:9px; font-family:'Space Mono',monospace; letter-spacing:.04em; opacity:.65; }
+  .ll4-shadow { display:flex; flex-direction:column; align-items:center; gap:3px; padding:8px 16px; border-radius:4px; border:1px solid var(--border); background:var(--surface); color:var(--muted); cursor:pointer; font-family:'Poppins',sans-serif; transition:all .2s; -webkit-tap-highlight-color:transparent; }
+  .ll4-shadow:hover { border-color:var(--border2); color:var(--text); background:var(--surface2); }
+  .ll4-shadow.active-shadow { border-color:var(--lm-shadow); color:var(--lm-shadow); background:rgba(160,213,133,.09); }
+  .ll4-rec { font-family:'Space Mono',monospace; font-size:9px; padding:4px 8px; border-radius:3px; border:1px solid var(--border); background:var(--surface); color:var(--muted); cursor:pointer; transition:all .15s; text-align:center; letter-spacing:.04em; white-space:nowrap; }
+  .ll4-rec:hover { border-color:var(--border2); color:var(--text); }
+  .ll4-rec.active { border-color:rgba(160,213,133,.6); color:var(--lm-shadow); background:rgba(160,213,133,.1); font-weight:700; }
+
+  /* ── THEME TOGGLE ── */
+  .theme-toggle-wrap { display:flex; gap:6px; margin-top:14px; }
+  .theme-btn { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; padding:7px 18px; border-radius:3px; border:1px solid var(--border); background:var(--surface); color:var(--muted); cursor:pointer; transition:all .2s; display:flex; align-items:center; gap:7px; }
+  .theme-btn:hover { color:var(--text); border-color:var(--border2); }
+  .theme-btn.active { background:rgba(160,213,133,.1); border-color:rgba(160,213,133,.4); color:var(--accent); }
+  .theme-btn .tb-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+  .theme-btn.dark-btn .tb-dot { background:#111214; border:1px solid #2d4263; }
+  .theme-btn.light-btn .tb-dot { background:#ecdbba; border:1px solid #b89e6e; }
+  body.light-mode .theme-btn.dark-btn { background:var(--surface); color:var(--muted); border-color:var(--border); }
+  body.light-mode .theme-btn.light-btn { background:rgba(47,107,63,.1); border-color:rgba(47,107,63,.4); color:var(--accent); }
+
+  footer { margin-top:64px; padding-top:24px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.1em; color:var(--muted); }
+  .dot-f { display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--orange); margin-right:6px; animation:pulse 2s infinite; }\
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="tag">Blender Addon · Documentation</div>
+    <div class="header-row">
+      <div>
+        <h1>Trinity <span>Light Setup</span></h1>
+        <div style="display:flex; align-items:center; gap:6px; margin-top:14px; flex-wrap:wrap;">
+          <div class="je-badge">JE ADD-ON · GUIDE</div>
+          <button class="theme-btn dark-btn active" id="theme-dark" onclick="setTheme('dark')">
+            <span class="tb-dot"></span>DARK
+          </button>
+          <button class="theme-btn light-btn" id="theme-light" onclick="setTheme('light')">
+            <span class="tb-dot"></span>LIGHT
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <button class="nav-btn active" data-tab="start">Quick Start</button>
+    <button class="nav-btn" data-tab="panel">Panel Visibility</button>
+    <button class="nav-btn" data-tab="diagram">Light Diagram</button>
+    <button class="nav-btn" data-tab="shortcuts">Shortcuts</button>
+    <button class="nav-btn" data-tab="structure">Addon Structure</button>
+    <button class="nav-btn" data-tab="videos">Tutorial</button>
+    <button class="nav-btn" data-tab="faq">FAQ</button>
+  </nav>
+
+  <!-- ══ TAB: QUICK START ══ -->
+  <div class="section active" id="tab-start">
+    <div class="section-label">Cara Menggunakan Trinity Light Setup</div>
+    <div class="card">
+      <div class="card-header">
+        <div class="step-num">01</div>
+        <div>
+          <h3>Aktifkan Panel Trinity di Panel Visibility</h3>
+          <p>Tekan <kbd>N</kbd> → tab <kbd>JE</kbd> → buka <strong>Panel Visibility → Lighting</strong>, centang <strong>Trinity Light Setup</strong>. Panel muncul di bawahnya.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="step-num">02</div>
+        <div>
+          <h3>Pilih Objek Target di Viewport</h3>
+          <p>Klik objek yang ingin diterangi. Objek aktif ini menjadi target tracking semua lampu saat spawn.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="step-num">03</div>
+        <div>
+          <h3>Klik "Add Trinity Lighting"</h3>
+          <p>Collection <strong>LIGHTING</strong> dari <code>LightTrinity.blend</code> akan di-append. Semua lampu langsung tracking objek target, kamera dari collection otomatis jadi active camera.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="step-num">04</div>
+        <div>
+          <h3>Edit Tiap Lampu dengan Popup Settings</h3>
+          <p>Klik satu lampu di viewport, tekan <kbd>D</kbd> untuk popup Light Settings. Atur warna, watt, tipe, shape, dan target tracking dari sana.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:28px">
+      <div class="section-label">Fitur Utama</div>
+      <div class="grid2">
+        <div class="feat-card">
+          <div class="feat-icon">🎯</div>
+          <h4>Auto Track To</h4>
+          <p>Semua lampu otomatis diarahkan ke objek yang dipilih saat spawn. Constraint Track To langsung diset ke target aktif.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">📷</div>
+          <h4>Kamera Otomatis</h4>
+          <p>Kamera dari collection LIGHTING langsung diset sebagai active camera scene saat Trinity di-spawn.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">💡</div>
+          <h4>Three-Point Setup</h4>
+          <p>Key, Fill, dan Rim light ter-spawn sekaligus dengan posisi dan intensitas yang sudah dikalibrasi untuk hasil optimal.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🎛️</div>
+          <h4>Popup Light Settings</h4>
+          <p>Shortcut <kbd>D</kbd> membuka popup edit per-lampu — warna, watt, tipe, shape, dan target tracking dari satu popup.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TAB: PANEL VISIBILITY ══ -->
+  <div class="section" id="tab-panel">
+    <div class="section-label">Panel Visibility</div>
+
+    <div class="card" style="margin-bottom:20px">
+      <p>JE Add-on punya sistem <strong>Panel Visibility</strong> — pilih panel mana yang muncul di N-Panel Blender. <strong>Centang/uncentang</strong> panel di simulator kiri untuk melihat efeknya secara langsung di panel status kanan.</p>
+    </div>
+
+    <div class="sim-wrap">
+      <!-- LEFT: Blender Sidebar mockup -->
+      <div>
+        <div class="sim-label"><span class="dot-live"></span>JE · PANEL</div>
+        <div class="bl-sidebar">
+          <div class="bl-inner">
+            <div class="bl-content">
+
+              <div class="bl-sec" id="bls-panelvis">
+                <div class="bl-sec-head" onclick="blToggle('bls-panelvis')">
+                  <span class="bl-chevron">▼</span>
+                  <span>Panel Visibility</span>
+                  <span style="flex:1"></span>
+                  <span style="font-size:9px;color:var(--bl-muted);margin-right:2px">⋮⋮⋮</span>
+                </div>
+                <div class="bl-sec-body">
+                  <div class="bl-sec coll" id="bls-assets">
+                    <div class="bl-sub-head" onclick="blToggle('bls-assets')"><span class="bl-chevron">▼</span>Assets</div>
+                    <div class="bl-sec-body"></div>
+                  </div>
+                  <div class="bl-sec coll" id="bls-modeling">
+                    <div class="bl-sub-head" onclick="blToggle('bls-modeling')"><span class="bl-chevron">▼</span>Modeling</div>
+                    <div class="bl-sec-body"></div>
+                  </div>
+                  <div class="bl-sec" id="bls-lighting">
+                    <div class="bl-sub-head" onclick="blToggle('bls-lighting')">
+                      <span class="bl-chevron">▼</span>Lighting
+                    </div>
+                    <div class="bl-sec-body">
+                      <div class="bl-row" id="blr-lightmask" onclick="togglePanel('lightmask')">
+                        <div class="bl-cb"><span class="bl-cb-tick">✓</span></div>
+                        <span class="bl-row-name">Light Mask</span>
+                      </div>
+                      <div class="bl-row on" id="blr-trinity" onclick="togglePanel('trinity')">
+                        <div class="bl-cb"><span class="bl-cb-tick">✓</span></div>
+                        <span class="bl-row-name hl">Trinity Light Setup</span>
+                      </div>
+                      <div class="bl-row" id="blr-presets" onclick="togglePanel('presets')">
+                        <div class="bl-cb"><span class="bl-cb-tick">✓</span></div>
+                        <span class="bl-row-name">Custom Light Presets</span>
+                      </div>
+                      <div class="bl-row" id="blr-avatar" onclick="togglePanel('avatar')">
+                        <div class="bl-cb"><span class="bl-cb-tick">✓</span></div>
+                        <span class="bl-row-name">Avatar Portrait Lighting Kit</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bl-sec coll" id="bls-rendering">
+                    <div class="bl-sub-head" onclick="blToggle('bls-rendering')"><span class="bl-chevron">▼</span>Rendering</div>
+                    <div class="bl-sec-body"></div>
+                  </div>
+                  <div class="bl-sec coll" id="bls-export">
+                    <div class="bl-sub-head" onclick="blToggle('bls-export')"><span class="bl-chevron">▼</span>Export</div>
+                    <div class="bl-sec-body"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="trinity-panel-block" class="bl-panel-block">
+                <div class="bl-panel-head" onclick="blToggle('bls-trinpanel')">
+                  <span style="color:var(--bl-highlight)">Trinity Light Setup</span>
+                  <span style="font-size:9px;color:var(--bl-muted)">⋮⋮⋮</span>
+                </div>
+                <div class="bl-sec-body" id="bls-trinpanel-body">
+                  <div class="bl-panel-body">
+                    <div id="spawn-state-idle">
+                      <div class="bl-select-msg" id="bl-no-obj-msg">» Select an Object First «</div>
+                      <button class="bl-btn primary" id="bl-spawn-btn" style="display:none" onclick="simulateSpawn()">
+                        💡 Add Trinity Lighting
+                      </button>
+                    </div>
+                    <div id="spawn-state-done" style="display:none">
+                      <button class="bl-btn success">✓ Trinity Lighting Active</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            <div class="bl-tab-col">
+              <button class="bl-tab-btn">Item</button>
+              <button class="bl-tab-btn">Tool</button>
+              <button class="bl-tab-btn">View</button>
+              <button class="bl-tab-btn">Shortcut Guide</button>
+              <button class="bl-tab-btn active">JE</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:10px; display:flex; gap:8px; align-items:center">
+          <span style="font-family:'Space Mono',monospace; font-size:10px; color:var(--muted)">SIMULASI SELEKSI:</span>
+          <button id="btn-ada"    onclick="setObjSelected(true)"  style="font-family:'Space Mono',monospace; font-size:10px; padding:4px 12px; background:var(--surface); border:1px solid var(--border); color:var(--muted); border-radius:2px; cursor:pointer; transition:background .2s,border-color .2s,color .2s;">Ada Objek</button>
+          <button id="btn-tidak" onclick="setObjSelected(false)" style="font-family:'Space Mono',monospace; font-size:10px; padding:4px 12px; background:rgba(122,122,150,.15); border:1px solid rgba(122,122,150,.4); color:var(--text); border-radius:2px; cursor:pointer; transition:background .2s,border-color .2s,color .2s;">Tidak Ada</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: Status -->
+      <div>
+        <div class="sim-label">Status Panel</div>
+        <div class="status-panel">
+          <div class="status-title">Aktif / Tersembunyi</div>
+          <div class="st-row off" id="st-lightmask">
+            <span class="st-emoji">🎭</span>
+            <div style="flex:1"><div class="st-name">Light Mask</div><div class="st-sub">Tersembunyi</div></div>
+            <span class="st-badge">OFF</span>
+          </div>
+          <div class="st-row on" id="st-trinity">
+            <span class="st-emoji">💡</span>
+            <div style="flex:1"><div class="st-name">Trinity Light Setup</div><div class="st-sub">Ditampilkan di N-Panel</div></div>
+            <span class="st-badge">ON</span>
+          </div>
+          <div class="st-row off" id="st-presets">
+            <span class="st-emoji">🎛️</span>
+            <div style="flex:1"><div class="st-name">Custom Light Presets</div><div class="st-sub">Tersembunyi</div></div>
+            <span class="st-badge">OFF</span>
+          </div>
+          <div class="st-row off" id="st-avatar">
+            <span class="st-emoji">🧑‍🎨</span>
+            <div style="flex:1"><div class="st-name">Avatar Portrait Lighting Kit</div><div class="st-sub">Tersembunyi</div></div>
+            <span class="st-badge">OFF</span>
+          </div>
+          <div class="spawn-log" id="spawn-log">
+            ✓ Trinity Lighting added — 3 light(s) tracking 'Cube' | Camera set as active
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:8px">Cara Kerja Panel Visibility</h3>
+      <p>Semua modul JE mendaftarkan panel-nya ke Blender, tapi ditampilkan atau tidak tergantung state di Panel Visibility. Ini menjaga N-Panel tetap bersih — hanya tampilkan fitur yang sedang aktif dipakai.</p>
+    </div>
+  </div>
+
+  <!-- ══ TAB: LIGHT DIAGRAM ══ -->
+  <div class="section" id="tab-diagram">
+    <div class="section-label">Three-Point Setup</div>
+    <div style="background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:32px; margin-bottom:14px; text-align:center;">
+      <div style="font-family:'Space Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin-bottom:28px;">Hover tiap lampu untuk info</div>
+      <div style="position:relative; width:280px; height:240px; margin:0 auto 24px;">
+        <svg viewBox="0 0 280 240" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
+          <line x1="40" y1="30" x2="140" y2="120" stroke="rgba(255,208,128,.35)" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <line x1="240" y1="30" x2="140" y2="120" stroke="rgba(128,196,255,.35)" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <line x1="140" y1="220" x2="140" y2="120" stroke="rgba(160,213,133,.35)" stroke-width="1.5" stroke-dasharray="5,4"/>
+        </svg>
+        <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;background:var(--surface2);border:2px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;">🧍</div>
+        <div onmouseenter="showLI('key')" onmouseleave="clearLI()" style="position:absolute;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;border:2px solid #ffd080;background:rgba(255,208,128,.15);top:10px;left:20px;transition:transform .2s;">💡</div>
+        <div onmouseenter="showLI('fill')" onmouseleave="clearLI()" style="position:absolute;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;border:2px solid #80c4ff;background:rgba(128,196,255,.15);top:10px;right:20px;transition:transform .2s;">💡</div>
+        <div onmouseenter="showLI('rim')" onmouseleave="clearLI()" style="position:absolute;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;border:2px solid var(--accent);background:rgba(160,213,133,.15);bottom:20px;left:50%;transform:translateX(-50%);transition:transform .2s;">💡</div>
+        <span style="position:absolute;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.08em;top:0;left:14px;color:#ffd080;">KEY</span>
+        <span style="position:absolute;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.08em;top:0;right:8px;color:#80c4ff;">FILL</span>
+        <span style="position:absolute;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.08em;bottom:0;left:50%;transform:translateX(-50%);color:var(--accent);">RIM</span>
+      </div>
+      <div id="light-info" style="background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:14px 18px;font-size:.85rem;line-height:1.75;color:var(--muted);min-height:68px;text-align:left;">
+        <span style="color:var(--muted)">↑ Hover salah satu lampu di atas</span>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="feat-card">
+        <div class="feat-icon">🔑</div>
+        <h4>Key Light</h4>
+        <p>Sumber cahaya utama — paling terang, menentukan arah dan suasana. Diposisikan 45° di depan-samping objek.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🌊</div>
+        <h4>Fill Light</h4>
+        <p>Melembutkan bayangan keras dari key light. Biasanya 50–70% intensitas key, di sisi berlawanan.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">✨</div>
+        <h4>Rim Light</h4>
+        <p>Di belakang objek, memisahkan subjek dari background. Memberi kesan depth dan dimensi pada subjek.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📐</div>
+        <h4>Posisi Otomatis</h4>
+        <p>Saat spawn, semua lampu langsung terkonfigurasi di posisi standar three-point setup yang sudah dikalibrasi.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TAB: SHORTCUTS ══ -->
+  <div class="section" id="tab-shortcuts">
+    <div class="section-label">Keyboard Shortcuts</div>
+    <div class="card" style="padding:0; overflow:hidden; margin-bottom:20px;">
+      <table class="shortcut-table">
+        <tr>
+          <td><kbd>N</kbd></td>
+          <td>Toggle N-Panel. Tab <strong>JE</strong> berisi panel Trinity Light Setup di category Lighting.</td>
+        </tr>
+        <tr>
+          <td><kbd>D</kbd></td>
+          <td>Buka popup <strong>Light Settings</strong> — butuh light aktif di viewport. Hanya aktif di <strong>Object Mode</strong>.</td>
+        </tr>
+        <tr>
+          <td><kbd>Ctrl + Z</kbd></td>
+          <td>Undo semua operasi Trinity (semua operator menggunakan <code>UNDO</code> flag).</td>
+        </tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="step-num">POPUP · D</div>
+        <div>
+          <h3>Catatan Shortcut</h3>
+          <p>Shortcut <kbd>D</kbd> hanya aktif di <strong>3D Viewport</strong>. Kursor harus ada di area viewport dan sebuah light object sedang aktif. Kalau objek aktif bukan lampu, shortcut tidak membuka popup.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TAB: STRUKTUR ══ -->
+  <div class="section" id="tab-structure">
+    <div class="section-label">ZIP File Structure</div>
+
+    <div class="card" style="margin-bottom:20px">
+      <p>JE Add-on didistribusikan dalam satu file <code>.zip</code>. Di dalamnya terdapat beberapa <strong>modul fitur</strong> yang masing-masing berdiri sendiri. Trinity Light Setup adalah salah satu modul di dalam ZIP tersebut. Klik item di tree untuk detail.</p>
+    </div>
+
+    <div class="tree-wrap">
+      <div class="tree-header">📦 <span>JE.zip</span> &nbsp;— klik item untuk detail</div>
+      <div class="tree">
+        <div class="tree-item clickable" onclick="selectFile(this,'je-addon')">
+          <div class="tree-icon">📦</div>
+          <span class="tree-name zip">JE.zip</span>
+          <span class="tree-badge badge-main">ROOT</span>
+        </div>
+        <div class="tree-item clickable" onclick="selectFile(this,'je-folder')">
+          <div class="tree-indent"></div><div class="tree-connector">├─</div>
+          <div class="tree-icon">📁</div>
+          <span class="tree-name folder">JE/</span>
+          <span class="tree-badge badge-module">PACKAGE</span>
+        </div>
+        <div class="tree-item clickable" onclick="selectFile(this,'init')">
+          <div class="tree-indent"></div><div class="tree-indent"></div><div class="tree-connector">├─</div>
+          <div class="tree-icon">🐍</div>
+          <span class="tree-name init">__init__.py</span>
+        </div>
+        <div class="tree-item" style="opacity:.45">
+          <div class="tree-indent"></div><div class="tree-indent"></div><div class="tree-connector">├─</div>
+          <div class="tree-icon">📁</div>
+          <span class="tree-name folder">light_mask/</span>
+          <span class="tree-badge badge-module">MODULE</span>
+        </div>
+        <div class="tree-item clickable" onclick="selectFile(this,'trinity-folder')">
+          <div class="tree-indent"></div><div class="tree-indent"></div><div class="tree-connector">├─</div>
+          <div class="tree-icon">📁</div>
+          <span class="tree-name folder">light_trinity/</span>
+          <span class="tree-badge badge-focus">MODULE ← INI</span>
+        </div>
+        <div class="tree-item clickable" onclick="selectFile(this,'trinity-py')">
+          <div class="tree-indent"></div><div class="tree-indent"></div><div class="tree-indent"></div><div class="tree-connector">├─</div>
+          <div class="tree-icon">🐍</div>
+          <span class="tree-name py">light_trinity.py</span>
+        </div>
+        <div class="tree-item clickable" onclick="selectFile(this,'trinity-blend')">
+          <div class="tree-indent"></div><div class="tree-indent"></div><div class="tree-indent"></div><div class="tree-connector">└─</div>
+          <div class="tree-icon">🟠</div>
+          <span class="tree-name blend">LightTrinity.blend</span>
+          <span class="tree-badge badge-asset">ASSET</span>
+        </div>
+        <div class="tree-item" style="opacity:.45">
+          <div class="tree-indent"></div><div class="tree-indent"></div><div class="tree-connector">├─</div>
+          <div class="tree-icon">📁</div>
+          <span class="tree-name folder">avatar_portrait_kit/</span>
+          <span class="tree-badge badge-module">MODULE</span>
+        </div>
+        <div class="tree-item" style="opacity:.22">
+          <div class="tree-indent"></div><div class="tree-indent"></div><div class="tree-connector">├─</div>
+          <div class="tree-icon">📁</div>
+          <span class="tree-name folder">holdout_batch_renderer/</span>
+          <span class="tree-badge badge-module">MODULE</span>
+        </div>
+        <div class="tree-item" style="opacity:.13">
+          <div class="tree-indent"></div><div class="tree-indent"></div><div class="tree-connector">├─</div>
+          <div class="tree-icon">📁</div>
+          <span class="tree-name folder">variant_randomizer/</span>
+          <span class="tree-badge badge-module">MODULE</span>
+        </div>
+        <div class="tree-item" style="opacity:.07">
+          <div class="tree-indent"></div><div class="tree-indent"></div><div class="tree-connector">└─</div>
+          <div class="tree-icon">📁</div>
+          <span class="tree-name folder">mesh_kit_tools/</span>
+          <span class="tree-badge badge-module">MODULE</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="file-detail-card" id="file-detail">
+      <div class="file-detail-label" id="fd-label">—</div>
+      <h3 id="fd-title">—</h3>
+      <p id="fd-desc">—</p>
+    </div>
+
+    <div class="grid2" style="margin-top:4px">
+      <div class="feat-card">
+        <div class="feat-icon">🧩</div>
+        <h4>Modular by Design</h4>
+        <p>Tiap fitur dikemas dalam subfolder sendiri. Panel bisa ditampilkan/disembunyikan via <strong>Panel Visibility</strong> tanpa uninstall modul lain.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🗂️</div>
+        <h4>Asset per Modul</h4>
+        <p>File <code>.blend</code> seperti <code>LightTrinity.blend</code> disimpan di dalam folder modulnya sendiri, bukan di root package.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TAB: FAQ ══ -->
+  <div class="section" id="tab-faq">
+    <div class="section-label">Pertanyaan Umum</div>
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAcc(this)">Panel Trinity tidak muncul di N-Panel<span class="accordion-chevron">▼</span></button>
+      <div class="accordion-body">Pastikan sudah centang <strong>Trinity Light Setup</strong> di Panel Visibility (tab JE → Panel Visibility → Lighting). Panel hanya ditampilkan kalau diaktifkan dari sana.</div>
+    </div>
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAcc(this)">Tombol "Add Trinity Lighting" tidak bisa diklik<span class="accordion-chevron">▼</span></button>
+      <div class="accordion-body">Dua kemungkinan: (1) Tidak ada objek aktif — klik dulu objek di viewport. (2) Trinity sudah di-spawn — collection <strong>LIGHTING</strong> sudah ada di scene, tombol otomatis dikunci.</div>
+    </div>
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAcc(this)">Error: "File not found: LightTrinity.blend"<span class="accordion-chevron">▼</span></button>
+      <div class="accordion-body">File <code>LightTrinity.blend</code> harus ada di dalam folder <code>light_trinity/</code> di dalam ZIP. Kalau hilang, extract ulang <code>JE.zip</code> dan reinstall addon.</div>
+    </div>
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAcc(this)">Bagaimana cara hapus Trinity Lighting dari scene?<span class="accordion-chevron">▼</span></button>
+      <div class="accordion-body">Hapus collection <strong>LIGHTING</strong> dari Outliner (klik kanan → Delete Hierarchy). Tombol spawn akan aktif kembali otomatis.</div>
+    </div>
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAcc(this)">Apakah modul lain bisa dipakai bersamaan?<span class="accordion-chevron">▼</span></button>
+      <div class="accordion-body">Ya. Semua modul JE Add-on berdiri sendiri. Aktifkan semuanya atau hanya yang dibutuhkan via Panel Visibility. Tidak ada konflik antar modul.</div>
+    </div>    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAcc(this)">Kompatibilitas modul untuk versi Blender berapa?<span class="accordion-chevron">▼</span></button>
+      <div class="accordion-body">Modul ini kompatibel dengan <strong>Blender 4.3 hingga 5.0+</strong>. Dikembangkan dan diuji pada versi tersebut untuk memastikan stabilitas fitur, termasuk sistem append collection, handler auto-sync, dan panel N-Panel. Versi di bawah 4.3 tidak dijamin kompatibel karena perbedaan API internal Blender.</div>
+    </div>
+  </div>
+
+  <!-- ══ TAB: TUTORIAL ══ -->
+  <div class="section" id="tab-videos">
+    <style>
+      .vt-wrap {
+        position: relative;
+        width: 100%;
+        min-height: 520px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+      }
+      .vt-wrap::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 3px,
+          rgba(0,0,0,.13) 3px,
+          rgba(0,0,0,.13) 4px
+        );
+        pointer-events: none;
+        z-index: 1;
+      }
+      .vt-wrap::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+        background-size: 200px 200px;
+        pointer-events: none;
+        z-index: 1;
+        opacity: .5;
+      }
+      .vt-grid-bg {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(160,213,133,.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(160,213,133,.07) 1px, transparent 1px);
+        background-size: 60px 60px;
+        z-index: 0;
+      }
+      .vt-glow {
+        position: absolute;
+        width: 600px; height: 300px;
+        background: radial-gradient(ellipse at center, rgba(160,213,133,.18) 0%, transparent 70%);
+        pointer-events: none;
+        z-index: 0;
+      }
+      .vt-content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 60px 24px;
+        width: 100%;
+      }
+      .vt-eyebrow {
+        font-family: 'Space Mono', monospace;
+        font-size: 10px;
+        letter-spacing: .28em;
+        text-transform: uppercase;
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 28px;
+      }
+      .vt-eyebrow::before, .vt-eyebrow::after {
+        content: '';
+        width: 36px; height: 1px;
+        background: var(--accent);
+        opacity: .5;
+      }
+      .vt-big {
+        font-family: 'Syne', sans-serif;
+        font-size: clamp(2.2rem, 6.5vw, 4.5rem);
+        font-weight: 800;
+        letter-spacing: -.04em;
+        line-height: .95;
+        color: var(--text);
+        margin-bottom: 10px;
+        position: relative;
+      }
+      .vt-big span { color: var(--accent); display: block; }
+      .vt-big::before, .vt-big::after {
+        content: attr(data-text);
+        position: absolute;
+        top: 0; left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        overflow: hidden;
+        font-family: 'Syne', sans-serif;
+        font-size: inherit;
+        font-weight: 800;
+        letter-spacing: -.04em;
+        line-height: .95;
+        text-align: center;
+        pointer-events: none;
+        opacity: 0;
+        animation: glitch-flicker 6s infinite;
+      }
+      .vt-big::before {
+        color: #A0D585;
+        clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);
+        transform: translateX(calc(-50% + 3px));
+        animation-delay: 0s;
+      }
+      .vt-big::after {
+        color: #00ccff;
+        clip-path: polygon(0 55%, 100% 55%, 100% 75%, 0 75%);
+        transform: translateX(calc(-50% - 2px));
+        animation-delay: .08s;
+      }
+      @keyframes glitch-flicker {
+        0%,89%,100% { opacity:0; }
+        90%,91% { opacity:.7; }
+        92% { opacity:0; }
+        94%,95% { opacity:.5; }
+        96% { opacity:0; }
+      }
+      .vt-sub {
+        font-family: 'Space Mono', monospace;
+        font-size: .78rem;
+        color: var(--muted);
+        letter-spacing: .06em;
+        margin-top: 20px;
+        margin-bottom: 36px;
+        max-width: 400px;
+        line-height: 1.8;
+      }
+      .vt-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        width: 100%;
+        max-width: 720px;
+      }
+      @media(max-width:600px){ .vt-cards { grid-template-columns: 1fr; } }
+      .vt-card {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        overflow: hidden;
+        opacity: .55;
+        filter: blur(.5px);
+        transition: opacity .2s;
+      }
+      .vt-card:hover { opacity: .7; }
+      .vt-thumb {
+        width: 100%;
+        aspect-ratio: 16/9;
+        background: var(--surface3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .vt-thumb::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          135deg,
+          transparent, transparent 8px,
+          rgba(160,213,133,.06) 8px, rgba(160,213,133,.06) 9px
+        );
+      }
+      .vt-play {
+        width: 32px; height: 32px;
+        border: 1.5px solid rgba(255,255,255,.2);
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 12px;
+        color: rgba(255,255,255,.3);
+        z-index: 1;
+      }
+      .vt-card-body { padding: 10px 12px 12px; }
+      .vt-card-bar { height: 7px; background: var(--surface3); border-radius: 2px; margin-bottom: 6px; }
+      .vt-card-bar.short { width: 60%; }
+      .vt-card-bar2 { height: 5px; background: var(--border); border-radius: 2px; width: 40%; }
+      .vt-cursor {
+        display: inline-block;
+        width: 2px; height: 1.1em;
+        background: var(--accent);
+        margin-left: 4px;
+        vertical-align: middle;
+        animation: blink .9s step-end infinite;
+      }
+      @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+      .vt-badge {
+        font-family: 'Space Mono', monospace;
+        font-size: 9px;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+        border: 1px solid rgba(160,213,133,.4);
+        color: var(--accent);
+        padding: 5px 14px;
+        border-radius: 2px;
+        margin-top: 28px;
+        background: rgba(160,213,133,.07);
+        animation: badge-pulse 3s ease-in-out infinite;
+      }
+      @keyframes badge-pulse {
+        0%,100% { box-shadow: 0 0 0 0 rgba(160,213,133,0); }
+        50% { box-shadow: 0 0 12px 2px rgba(160,213,133,.2); }
+      }
+    </style>
+    <div class="vt-wrap">
+      <div class="vt-grid-bg"></div>
+      <div class="vt-glow"></div>
+      <div class="vt-content">
+        <div class="vt-eyebrow">Tutorial</div>
+        <div class="vt-big" data-text="COMING">COMING</div>
+        <div class="vt-big" data-text="SOON"><span>SOON</span></div>
+        <p class="vt-sub">Sedang dalam produksi<span class="vt-cursor"></span></p>
+        <div class="vt-cards">
+          <div class="vt-card">
+            <div class="vt-thumb"><div class="vt-play">▶</div></div>
+            <div class="vt-card-body"><div class="vt-card-bar"></div><div class="vt-card-bar2"></div></div>
+          </div>
+          <div class="vt-card">
+            <div class="vt-thumb"><div class="vt-play">▶</div></div>
+            <div class="vt-card-body"><div class="vt-card-bar"></div><div class="vt-card-bar2"></div></div>
+          </div>
+          <div class="vt-card">
+            <div class="vt-thumb"><div class="vt-play">▶</div></div>
+            <div class="vt-card-body"><div class="vt-card-bar"></div><div class="vt-card-bar2"></div></div>
+          </div>
+        </div>
+        <div class="vt-badge">// Segera Hadir</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span><span class="dot-f"></span>JE · TRINITY LIGHT SETUP MODULE</span>
+    <span>light_trinity.py</span>
+  </footer>
+</div>
+
+<script>
+/* ── TABS ── */
+function switchTab(id, btn){
+  document.querySelectorAll('.section').forEach(function(s){ s.classList.remove('active'); });
+  document.querySelectorAll('.nav-btn').forEach(function(b){ b.classList.remove('active'); });
+  var target = document.getElementById('tab-' + id);
+  if(target) target.classList.add('active');
+  btn.classList.add('active');
+}
+(function(){
+  function init(){
+    document.querySelectorAll('.nav-btn').forEach(function(btn){
+      btn.addEventListener('pointerup', function(e){
+        e.preventDefault();
+        switchTab(btn.dataset.tab, btn);
+      });
+    });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else { init(); }
+})();
+
+/* ── ACCORDION ── */
+function toggleAcc(el){
+  const acc = el.closest('.accordion');
+  acc.classList.toggle('open');
+}
+
+/* ── BLENDER SECTION TOGGLE ── */
+function blToggle(id){ document.getElementById(id)?.classList.toggle('coll'); }
+
+/* ── FILE TREE ── */
+const FD = {
+  'je-addon':       {label:'Archive · ZIP',            title:'JE.zip',              desc:'File distribusi utama. Install langsung ke Blender via Edit → Preferences → Add-ons → Install. Berisi seluruh package je_addon beserta semua modulnya.'},
+  'je-folder':      {label:'Python Package',            title:'JE/',                 desc:'Root package addon. Harus ada __init__.py agar Blender mengenalinya. Semua modul fitur diletakkan sebagai subfolder di sini.'},
+  'init':           {label:'Entry Point · Python',      title:'__init__.py',         desc:'Dijalankan pertama kali saat addon diaktifkan. Bertugas meregistrasi semua modul, mendefinisikan bl_info, dan mengelola register/unregister global.'},
+  'trinity-folder': {label:'Feature Module · Lighting', title:'light_trinity/',      desc:'Folder modul Trinity Light Setup. Berisi script Python dan file blend asset. Bisa diaktifkan/nonaktifkan via Panel Visibility tanpa mempengaruhi modul lain.'},
+  'trinity-py':     {label:'Main Script · Python',      title:'light_trinity.py',    desc:'Script utama Trinity. Berisi TRINITY_Settings, operator SpawnLights, ToggleSoloLight, LightSettings, panel TRINITY_PT_MainPanel, dan keymap shortcut D.'},
+  'trinity-blend':  {label:'Blend Asset · Blender',     title:'LightTrinity.blend',  desc:'File Blender dengan collection "LIGHTING" — 3 lampu (Key, Fill, Rim) dengan constraint Track To, dan satu kamera. Di-append ke scene saat spawn dijalankan.'},
+  'mask-folder':    {label:'Feature Module · Lighting',  title:'light_mask/',        desc:'Modul Light Mask. Panel bisa diaktifkan via Panel Visibility → Lighting → Light Mask.'},
+  'avatar-folder':  {label:'Feature Module · Portrait',  title:'avatar_portrait_kit/', desc:'Modul Avatar Portrait Lighting Kit. Setup khusus untuk pencahayaan portrait dan avatar karakter.'},
+};
+let selEl=null;
+function selectFile(el,key){
+  if(selEl){ selEl.classList.remove('selected'); }
+  el.classList.add('selected'); selEl=el;
+  const d=FD[key]; if(!d) return;
+  const card=document.getElementById('file-detail');
+  document.getElementById('fd-label').textContent=d.label;
+  document.getElementById('fd-title').textContent=d.title;
+  document.getElementById('fd-desc').textContent=d.desc;
+  card.style.display='block';
+  card.style.animation='none';
+  requestAnimationFrame(()=>{ card.style.animation='fadeUp .25s ease'; });
+}
+
+/* ── PANEL VISIBILITY ── */
+const PS={lightmask:false, trinity:true, presets:false, avatar:false};
+function togglePanel(name){
+  PS[name]=!PS[name];
+  document.getElementById('blr-'+name).classList.toggle('on', PS[name]);
+  if(name==='trinity'){
+    const nm=document.querySelector('#blr-trinity .bl-row-name');
+    nm.classList.toggle('hl', PS[name]);
+  }
+  const st=document.getElementById('st-'+name);
+  if(PS[name]){
+    st.classList.remove('off'); st.classList.add('on');
+    st.querySelector('.st-sub').textContent='Ditampilkan di N-Panel';
+    st.querySelector('.st-badge').textContent='ON';
+  } else {
+    st.classList.remove('on'); st.classList.add('off');
+    st.querySelector('.st-sub').textContent='Tersembunyi';
+    st.querySelector('.st-badge').textContent='OFF';
+  }
+  document.getElementById('trinity-panel-block').style.display = PS.trinity ? 'block' : 'none';
+}
+
+/* ── OBJECT SELECTION ── */
+let objSelected=false, spawned=false;
+function setObjSelected(v){
+  objSelected=v;
+  const btnAda   = document.getElementById('btn-ada');
+  const btnTidak = document.getElementById('btn-tidak');
+  if(v){
+    btnAda.style.background='rgba(160,213,133,.15)'; btnAda.style.borderColor='rgba(160,213,133,.5)'; btnAda.style.color='var(--accent)';
+    btnTidak.style.background='var(--surface)'; btnTidak.style.borderColor='var(--border)'; btnTidak.style.color='var(--muted)';
+  } else {
+    btnTidak.style.background='rgba(122,122,150,.15)'; btnTidak.style.borderColor='rgba(122,122,150,.4)'; btnTidak.style.color='var(--text)';
+    btnAda.style.background='var(--surface)'; btnAda.style.borderColor='var(--border)'; btnAda.style.color='var(--muted)';
+  }
+  if(spawned) return;
+  document.getElementById('bl-no-obj-msg').style.display = v?'none':'block';
+  document.getElementById('bl-spawn-btn').style.display  = v?'flex':'none';
+}
+
+/* ── SPAWN ── */
+function simulateSpawn(){
+  if(spawned||!PS.trinity) return;
+  spawned=true;
+  const btn=document.getElementById('bl-spawn-btn');
+  btn.textContent='⏳ Spawning...';
+  btn.classList.remove('primary'); btn.classList.add('disabled');
+  setTimeout(()=>{
+    document.getElementById('spawn-state-idle').style.display='none';
+    document.getElementById('spawn-state-done').style.display='block';
+    const log=document.getElementById('spawn-log');
+    log.style.display='block';
+    log.style.animation='fadeUp .3s ease';
+  }, 800);
+}
+
+/* ── LIGHT DIAGRAM ── */
+const LI={
+  key:  '<strong style="color:#ffd080">KEY LIGHT</strong> — Lampu utama, sumber cahaya paling terang. Diposisikan 45° di depan-samping objek. Menentukan arah dan suasana pencahayaan.',
+  fill: '<strong style="color:#80c4ff">FILL LIGHT</strong> — Lampu pengisi. Melembutkan bayangan keras dari key light. Biasanya 50–70% intensitas key, di sisi berlawanan.',
+  rim:  '<strong style="color:var(--accent)">RIM LIGHT</strong> — Lampu tepi. Di belakang objek, memisahkan subjek dari background. Memberi kesan depth dan dimensi.'
+};
+function showLI(t){ document.getElementById('light-info').innerHTML=LI[t]; }
+function clearLI(){ document.getElementById('light-info').innerHTML='<span style="color:var(--muted)">↑ Hover salah satu lampu di atas</span>'; }
+
+/* ── THEME ── */
+function setTheme(mode) {
+  document.body.classList.toggle('light-mode', mode === 'light');
+  document.getElementById('theme-dark').classList.toggle('active', mode === 'dark');
+  document.getElementById('theme-light').classList.toggle('active', mode === 'light');
+}
+</script>
+</body>
+</html>
